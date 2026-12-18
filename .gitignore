@@ -1,0 +1,48 @@
+# Python caches / build artefacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments and local toolchains
+.venv/
+venv/
+env/
+node_modules/
+
+# Secrets and machine-local configuration (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.playground/
+.vouch/
+.config/
+
+# Runtime work products (examples/mini_series/work are authored templates and stay tracked)
+/work/
+/output/
+/verification/
+*.log
+*.tmp
+*.bak
+*.swp
+~$*
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.code-workspace

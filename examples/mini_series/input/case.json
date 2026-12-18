@@ -1,0 +1,56 @@
+{
+  "case_id": "demo-glucose-series",
+  "title": "Illustrative self-test only — glucose homeostasis figure series",
+  "note": "Self-authored fictional fixture; not an official test input. No supplied bitmap assets: canonical assets below are built-in fallback icons registered to demonstrate asset-to-object mapping and reuse.",
+  "figures": [
+    {
+      "figure_id": "fig1_beta_cell",
+      "role": "series anchor",
+      "status": "existing_source_to_unify",
+      "canvas": [1600, 1000],
+      "content_summary": "Glucose enters a pancreatic beta cell through GLUT2, is phosphorylated by glucokinase, increases ATP, closes KATP channels, depolarises the membrane, opens voltage-gated Ca2+ channels and triggers insulin granule exocytosis."
+    },
+    {
+      "figure_id": "fig2_target_cell",
+      "role": "new_figure_same_series",
+      "status": "new",
+      "canvas": [1600, 1000],
+      "content_summary": "Insulin binds the insulin receptor of a target cell, signals through IRS-1, PI3K and AKT, and promotes GLUT4 translocation and glucose uptake."
+    }
+  ],
+  "canonical_assets": [
+    {"asset_id": "glucose", "semantic_object": "D-glucose molecule", "kind": "metabolite", "fallback_icon": "molecule", "must_appear_in": ["fig1_beta_cell", "fig2_target_cell"]},
+    {"asset_id": "glut2_transporter", "semantic_object": "GLUT2 facilitated glucose transporter", "kind": "membrane transporter", "fallback_icon": "receptor"},
+    {"asset_id": "glucokinase", "semantic_object": "Glucokinase enzyme", "kind": "enzyme", "fallback_icon": "gear"},
+    {"asset_id": "atp", "semantic_object": "ATP energy carrier", "kind": "metabolite", "fallback_icon": "bolt"},
+    {"asset_id": "katp_channel", "semantic_object": "ATP-sensitive K+ channel", "kind": "ion channel", "fallback_icon": "ion_channel"},
+    {"asset_id": "calcium", "semantic_object": "Calcium ion signal", "kind": "ion", "fallback_icon": "drop"},
+    {"asset_id": "insulin", "semantic_object": "Insulin hormone", "kind": "hormone", "fallback_icon": "protein", "must_appear_in": ["fig1_beta_cell", "fig2_target_cell"]},
+    {"asset_id": "insulin_receptor", "semantic_object": "Insulin receptor", "kind": "receptor", "fallback_icon": "receptor"},
+    {"asset_id": "irs1", "semantic_object": "IRS-1 adaptor protein", "kind": "signalling protein", "fallback_icon": "protein"},
+    {"asset_id": "pi3k", "semantic_object": "PI3K enzyme", "kind": "enzyme", "fallback_icon": "gear"},
+    {"asset_id": "akt", "semantic_object": "AKT kinase", "kind": "enzyme", "fallback_icon": "bolt"},
+    {"asset_id": "glut4_vesicle", "semantic_object": "GLUT4 storage vesicle", "kind": "vesicle", "fallback_icon": "cell"}
+  ],
+  "style_rules": {
+    "explicit": {
+      "background": "#FFFFFF",
+      "font_default": "sans",
+      "stroke_round": true,
+      "semantic_consistency": "metabolites amber; transporters/receptors blue; enzymes teal; energy/positive green; ions cyan; hormones/signals violet"
+    }
+  },
+  "output_contract": {
+    "required_outputs": [
+      "figures/fig1_beta_cell.svg",
+      "figures/fig1_beta_cell.png",
+      "figures/fig2_target_cell.svg",
+      "figures/fig2_target_cell.png",
+      "style_contract.json",
+      "asset_registry.json"
+    ],
+    "result_json": {
+      "required": ["case_id", "status", "figures", "style_config", "asset_registry", "summary"]
+    }
+  }
+}

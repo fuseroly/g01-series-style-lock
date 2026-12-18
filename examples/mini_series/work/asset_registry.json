@@ -1,0 +1,170 @@
+{
+  "schema": "g01.asset_registry.v1",
+  "case_id": "demo-glucose-series",
+  "updated_at": "2026-12-18T17:16:13+00:00",
+  "policy": {
+    "provided_assets_first": true,
+    "never_silently_substitute": true,
+    "note": "Every supplied asset that a figure specifies must be registered here and referenced by its id; built-in icons are fallback only for unspecified objects."
+  },
+  "assets": {
+    "glucose": {
+      "id": "glucose",
+      "kind": "builtin",
+      "semantic_object": "D-glucose molecule",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig1_beta_cell",
+        "fig2_target_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "molecule"
+    },
+    "glut2_transporter": {
+      "id": "glut2_transporter",
+      "kind": "builtin",
+      "semantic_object": "GLUT2 facilitated glucose transporter",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig1_beta_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "receptor"
+    },
+    "glucokinase": {
+      "id": "glucokinase",
+      "kind": "builtin",
+      "semantic_object": "Glucokinase enzyme",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig1_beta_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "gear"
+    },
+    "atp": {
+      "id": "atp",
+      "kind": "builtin",
+      "semantic_object": "ATP energy carrier",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig1_beta_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "bolt"
+    },
+    "katp_channel": {
+      "id": "katp_channel",
+      "kind": "builtin",
+      "semantic_object": "ATP-sensitive K+ channel",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig1_beta_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "ion_channel"
+    },
+    "calcium": {
+      "id": "calcium",
+      "kind": "builtin",
+      "semantic_object": "Calcium ion signal",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig1_beta_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "drop"
+    },
+    "insulin": {
+      "id": "insulin",
+      "kind": "builtin",
+      "semantic_object": "Insulin hormone",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig1_beta_cell",
+        "fig2_target_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "protein"
+    },
+    "insulin_receptor": {
+      "id": "insulin_receptor",
+      "kind": "builtin",
+      "semantic_object": "Insulin receptor",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig2_target_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "receptor"
+    },
+    "irs1": {
+      "id": "irs1",
+      "kind": "builtin",
+      "semantic_object": "IRS-1 adaptor protein",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig2_target_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "protein"
+    },
+    "pi3k": {
+      "id": "pi3k",
+      "kind": "builtin",
+      "semantic_object": "PI3K enzyme",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig2_target_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "gear"
+    },
+    "akt": {
+      "id": "akt",
+      "kind": "builtin",
+      "semantic_object": "AKT kinase",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig2_target_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "bolt"
+    },
+    "glut4_vesicle": {
+      "id": "glut4_vesicle",
+      "kind": "builtin",
+      "semantic_object": "GLUT4 storage vesicle",
+      "aliases": [],
+      "source": "builtin_icon",
+      "figures": [
+        "fig2_target_cell"
+      ],
+      "usage": "",
+      "notes": "",
+      "builtin_icon": "cell"
+    }
+  }
+}

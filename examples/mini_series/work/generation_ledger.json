@@ -1,0 +1,6 @@
+{
+  "schema": "g01.generation_ledger.v1",
+  "case_id": "demo-glucose-series",
+  "entries": [],
+  "note": "If an image-generation/editing tool is used, append the real tool, prompt/style-card id, reference assets, output file and seed if exposed. Never invent calls."
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "g01.style_contract.v1",
+  "contract_id": "sci-series-default-v1",
+  "case_id": null,
+  "locked": false,
+  "provenance": {
+    "basis": "built-in publication-clean default; replace or override from the actual case style requirements and reference figures",
+    "reference_figures": [],
+    "explicit_case_rules": []
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 1000,
+    "unit": "px",
+    "background": "background",
+    "margin": 48
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "surface_alt": "#F1F5F9",
+    "ink": "#0F172A",
+    "text": "#1E293B",
+    "muted": "#64748B",
+    "line": "#64748B",
+    "line_soft": "#CBD5E1",
+    "primary": "#2563EB",
+    "secondary": "#0D9488",
+    "accent": "#D97706",
+    "positive": "#16A34A",
+    "negative": "#DC2626",
+    "signal": "#7C3AED",
+    "cyan": "#0891B2",
+    "rose": "#E11D48",
+    "indigo": "#4F46E5",
+    "slate": "#475569"
+  },
+  "roles": {},
+  "typography": {
+    "sans": ["Arial", "Helvetica Neue", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", "DejaVu Sans", "sans-serif"],
+    "serif": ["Georgia", "Times New Roman", "Noto Serif CJK SC", "SimSun", "DejaVu Serif", "serif"],
+    "mono": ["Consolas", "DejaVu Sans Mono", "Liberation Mono", "monospace"],
+    "default": "sans",
+    "line_height": 1.26,
+    "weights": {"regular": 400, "medium": 500, "semibold": 600, "bold": 700},
+    "size": {"display": 52, "title": 40, "subtitle": 26, "heading": 30, "label": 26, "body": 24, "small": 20, "tiny": 16, "caption": 18}
+  },
+  "stroke": {
+    "thin": 1.8,
+    "default": 3.0,
+    "emphasis": 4.0,
+    "connector": 3.0,
+    "icon": 3.0,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "shape": {
+    "radius_card": 20,
+    "radius_panel": 26,
+    "radius_chip": 10,
+    "node_padding": 18,
+    "icon_max": 112,
+    "panel_fill_tint": 0.94,
+    "soft_fill_tint": 0.88,
+    "shadow": false
+  },
+  "edges": {
+    "width": 3.0,
+    "color": "line",
+    "arrow_size": 16,
+    "arrow_half_width": 8,
+    "inhibit_half_width": 12,
+    "dash": [10, 8],
+    "label_size": 21,
+    "curvature": 0.16,
+    "label_padding_x": 10,
+    "label_padding_y": 5
+  },
+  "audit": {
+    "max_font_families_per_role": 1,
+    "allow_off_palette_asset_pixels": true,
+    "note": "Provided raster/SVG assets keep their original pixels; the vector chrome, text and connectors are strictly palette-locked."
+  }
+}

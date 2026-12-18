@@ -1,0 +1,34 @@
+{
+  "schema": "g01.figure_spec.v1",
+  "figure_id": "fig2_target_cell",
+  "series_role": "new_figure_reusing_confirmed_series_rules",
+  "description": "Insulin-dependent glucose uptake in a peripheral target cell, authored after the anchor figure with the same contract, roles and canonical assets.",
+  "title": "Insulin-dependent glucose uptake in a target cell",
+  "source_refs": ["examples/mini_series/input/case.json#/figures/1", "examples/mini_series/work/figures/fig1_beta_cell.figure.json (style/asset reference only)"],
+  "panels": [
+    {"id": "extracellular", "x": 70, "y": 118, "w": 1460, "h": 162, "label": "Extracellular fluid", "role": "compartment"},
+    {"id": "target_cell", "x": 70, "y": 348, "w": 1460, "h": 590, "label": "Target cell", "role": "transporter"}
+  ],
+  "nodes": [
+    {"id": "insulin_ext", "x": 130, "y": 180, "w": 280, "h": 90, "label": "Insulin", "sublabel": "extracellular", "asset": "insulin", "role": "hormone"},
+    {"id": "glucose_ext", "x": 760, "y": 180, "w": 280, "h": 90, "label": "Glucose", "sublabel": "extracellular", "asset": "glucose", "role": "metabolite"},
+    {"id": "insulin_receptor", "x": 500, "y": 420, "w": 340, "h": 110, "label": "Insulin receptor", "sublabel": "ligand binding", "asset": "insulin_receptor", "role": "receptor"},
+    {"id": "glut4", "x": 1120, "y": 420, "w": 330, "h": 110, "label": "GLUT4", "sublabel": "vesicle → membrane", "asset": "glut4_vesicle", "role": "vesicle"},
+    {"id": "irs1", "x": 120, "y": 660, "w": 290, "h": 110, "label": "IRS-1", "sublabel": "adaptor recruited", "asset": "irs1", "role": "signal"},
+    {"id": "pi3k", "x": 470, "y": 660, "w": 260, "h": 110, "label": "PI3K", "sublabel": "lipid kinase", "asset": "pi3k", "role": "enzyme"},
+    {"id": "akt", "x": 800, "y": 660, "w": 260, "h": 110, "label": "AKT", "sublabel": "kinase", "asset": "akt", "role": "enzyme"},
+    {"id": "glucose_in", "x": 1120, "y": 660, "w": 330, "h": 110, "label": "Glucose", "sublabel": "intracellular", "asset": "glucose", "role": "metabolite"}
+  ],
+  "edges": [
+    {"id": "e_ligand_binding", "from": "insulin_ext", "to": "insulin_receptor", "route": "orthogonal", "kind": "arrow"},
+    {"id": "e_receptor_signal", "from": "insulin_receptor", "to": "irs1", "route": "straight", "kind": "arrow"},
+    {"id": "e_irs1_pi3k", "from": "irs1", "to": "pi3k", "route": "straight", "kind": "arrow"},
+    {"id": "e_pi3k_akt", "from": "pi3k", "to": "akt", "route": "straight", "kind": "arrow"},
+    {"id": "e_akt_glut4", "from": "akt", "to": "glut4", "route": "orthogonal", "kind": "arrow"},
+    {"id": "e_glut4_transport", "from": "glucose_ext", "to": "glut4", "route": "straight", "kind": "arrow"},
+    {"id": "e_glucose_uptake", "from": "glut4", "to": "glucose_in", "kind": "arrow", "label": "glucose uptake"}
+  ],
+  "annotations": [
+    {"text": "Signal transduction: ligand → receptor → IRS-1 → PI3K → AKT → GLUT4 translocation", "x": 110, "y": 858, "size": 22, "color": "muted"}
+  ]
+}

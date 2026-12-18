@@ -1,0 +1,134 @@
+{
+  "schema": "g01.style_contract.v1",
+  "contract_id": "demo-glucose-series-clean-v1",
+  "case_id": "demo-glucose-series",
+  "locked": true,
+  "provenance": {
+    "basis": "self-authored demo derived from the built-in publication-clean default and the explicit style_rules in examples/mini_series/input/case.json",
+    "reference_figures": ["fig1_beta_cell (series anchor)"],
+    "explicit_case_rules": ["white background", "clean sans-serif typography", "flat rounded shapes with two-tone icons", "metabolites amber; transporters/receptors blue; enzymes teal; energy/positive green; ions cyan; hormones/signals violet"],
+    "initialized_from": "resources/default_style_contract.json"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 1000,
+    "unit": "px",
+    "background": "background",
+    "margin": 48
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": "#F8FAFC",
+    "surface_alt": "#F1F5F9",
+    "ink": "#0F172A",
+    "text": "#1E293B",
+    "muted": "#64748B",
+    "line": "#64748B",
+    "line_soft": "#CBD5E1",
+    "primary": "#2563EB",
+    "secondary": "#0D9488",
+    "accent": "#D97706",
+    "positive": "#16A34A",
+    "negative": "#DC2626",
+    "signal": "#7C3AED",
+    "cyan": "#0891B2",
+    "rose": "#E11D48",
+    "indigo": "#4F46E5",
+    "slate": "#475569"
+  },
+  "roles": {
+    "metabolite": {"base": "accent"},
+    "transporter": {"base": "primary"},
+    "receptor": {"base": "primary"},
+    "enzyme": {"base": "secondary"},
+    "energy": {"base": "positive"},
+    "signal": {"base": "signal"},
+    "ion": {"base": "cyan"},
+    "hormone": {"base": "signal"},
+    "vesicle": {"base": "rose"},
+    "compartment": {"base": "slate"}
+  },
+  "typography": {
+    "sans": [
+      "Arial",
+      "Helvetica Neue",
+      "Noto Sans CJK SC",
+      "Microsoft YaHei",
+      "PingFang SC",
+      "DejaVu Sans",
+      "sans-serif"
+    ],
+    "serif": [
+      "Georgia",
+      "Times New Roman",
+      "Noto Serif CJK SC",
+      "SimSun",
+      "DejaVu Serif",
+      "serif"
+    ],
+    "mono": [
+      "Consolas",
+      "DejaVu Sans Mono",
+      "Liberation Mono",
+      "monospace"
+    ],
+    "default": "sans",
+    "line_height": 1.26,
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "size": {
+      "display": 52,
+      "title": 40,
+      "subtitle": 26,
+      "heading": 30,
+      "label": 26,
+      "body": 24,
+      "small": 20,
+      "tiny": 16,
+      "caption": 18
+    }
+  },
+  "stroke": {
+    "thin": 1.8,
+    "default": 3.0,
+    "emphasis": 4.0,
+    "connector": 3.0,
+    "icon": 3.0,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "shape": {
+    "radius_card": 20,
+    "radius_panel": 26,
+    "radius_chip": 10,
+    "node_padding": 18,
+    "icon_max": 112,
+    "panel_fill_tint": 0.94,
+    "soft_fill_tint": 0.88,
+    "shadow": false
+  },
+  "edges": {
+    "width": 3.0,
+    "color": "line",
+    "arrow_size": 16,
+    "arrow_half_width": 8,
+    "inhibit_half_width": 12,
+    "dash": [
+      10,
+      8
+    ],
+    "label_size": 21,
+    "curvature": 0.16,
+    "label_padding_x": 10,
+    "label_padding_y": 5
+  },
+  "audit": {
+    "max_font_families_per_role": 1,
+    "allow_off_palette_asset_pixels": true,
+    "note": "Provided raster/SVG assets keep their original pixels; the vector chrome, text and connectors are strictly palette-locked."
+  }
+}

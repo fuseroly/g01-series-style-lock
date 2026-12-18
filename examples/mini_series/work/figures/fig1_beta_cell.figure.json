@@ -1,0 +1,34 @@
+{
+  "schema": "g01.figure_spec.v1",
+  "figure_id": "fig1_beta_cell",
+  "series_role": "anchor",
+  "description": "Glucose-stimulated insulin secretion in a pancreatic beta cell. Self-authored illustrative example; canonical asset ids come from work/asset_registry.json.",
+  "title": "Glucose-stimulated insulin secretion in pancreatic β-cells",
+  "source_refs": ["examples/mini_series/input/case.json#/figures/0", "examples/mini_series/input/task.md"],
+  "panels": [
+    {"id": "extracellular", "x": 70, "y": 118, "w": 1460, "h": 162, "label": "Extracellular fluid", "role": "compartment"},
+    {"id": "beta_cell", "x": 70, "y": 348, "w": 1460, "h": 590, "label": "Pancreatic β-cell", "role": "transporter"}
+  ],
+  "nodes": [
+    {"id": "glucose_ext", "x": 130, "y": 180, "w": 280, "h": 90, "label": "Glucose", "sublabel": "extracellular", "asset": "glucose", "role": "metabolite"},
+    {"id": "glut2", "x": 560, "y": 176, "w": 330, "h": 100, "label": "GLUT2", "sublabel": "facilitated diffusion", "asset": "glut2_transporter", "role": "transporter"},
+    {"id": "glucose_in", "x": 130, "y": 470, "w": 280, "h": 110, "label": "Glucose", "sublabel": "intracellular", "asset": "glucose", "role": "metabolite"},
+    {"id": "glucokinase", "x": 500, "y": 470, "w": 330, "h": 110, "label": "Glucokinase", "sublabel": "phosphorylation", "asset": "glucokinase", "role": "enzyme"},
+    {"id": "atp", "x": 900, "y": 470, "w": 300, "h": 110, "label": "ATP ↑", "sublabel": "energy signal", "asset": "atp", "role": "energy"},
+    {"id": "katp", "x": 900, "y": 710, "w": 330, "h": 110, "label": "KATP channel", "sublabel": "ATP closes channel", "asset": "katp_channel", "role": "ion"},
+    {"id": "calcium_influx", "x": 500, "y": 710, "w": 330, "h": 110, "label": "Ca²⁺ influx", "sublabel": "depolarisation opens channel", "asset": "calcium", "role": "ion"},
+    {"id": "insulin_release", "x": 130, "y": 710, "w": 300, "h": 110, "label": "Insulin release", "sublabel": "granule exocytosis", "asset": "insulin", "role": "hormone"}
+  ],
+  "edges": [
+    {"id": "e_glucose_uptake", "from": "glucose_ext", "to": "glut2", "route": "straight", "kind": "arrow"},
+    {"id": "e_glucose_influx", "from": "glut2", "to": "glucose_in", "route": "orthogonal", "kind": "arrow"},
+    {"id": "e_phosphorylation", "from": "glucose_in", "to": "glucokinase", "route": "straight", "kind": "arrow"},
+    {"id": "e_glycolysis", "from": "glucokinase", "to": "atp", "route": "straight", "kind": "arrow"},
+    {"id": "e_katp_closure", "from": "atp", "to": "katp", "kind": "inhibition", "label": "closure"},
+    {"id": "e_depolarisation", "from": "katp", "to": "calcium_influx", "route": "straight", "kind": "arrow"},
+    {"id": "e_exocytosis", "from": "calcium_influx", "to": "insulin_release", "route": "straight", "kind": "arrow"}
+  ],
+  "annotations": [
+    {"text": "Metabolic coupling: uptake → metabolism → electrical excitation → hormone release", "x": 110, "y": 858, "size": 22, "color": "muted"}
+  ]
+}
