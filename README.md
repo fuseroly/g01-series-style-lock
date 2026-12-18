@@ -113,7 +113,7 @@ At runtime additional working files (`intake.json`, `case_brief.md`, `render_man
 
 ## Compliance and honest scope
 
-- **Text-only Skill package**: every tracked file is UTF-8 text with an allowed extension (or extension-less `LICENSE`); there are no PNG/JPEG/PDF/Office binaries, symlinks, caches or credentials. `check-package` enforces file-count (≤50), per-file (≤500 KB) and total (≤2 MB) limits and scans for credential patterns.
+- **Text-only Skill payload**: every file sent to the platform is UTF-8 text with an allowed extension (or extension-less `LICENSE`); there are no PNG/JPEG/PDF/Office binaries, symlinks, caches or credentials. The Git repository additionally tracks `.gitignore` for hygiene, but VCS metadata is skipped by `check-package` and deliberately excluded from the clean upload directory (some strict validators reject extensionless files other than `LICENSE`). `check-package` enforces payload file-count (≤50), per-file (≤500 KB) and total (≤2 MB) limits and scans for credential patterns.
 - **No fabricated results**: this repository makes no claim of an official Playground score. Local verification is explicitly limited to the self-authored fixtures; `/input/case.json` and its `output_contract` are always authoritative at evaluation time.
 - **Truthful status**: `result.json` is written only from actual generated files and checks; missing assets, tools or uncertain content must be reported rather than invented.
 - **Scientific fidelity first**: the Skill does not invent scientific content. It provides a composer and protocol; the executing agent must transcribe the case's objects, labels, counts/directions, compartments and style requirements faithfully and inspect every rendered figure.

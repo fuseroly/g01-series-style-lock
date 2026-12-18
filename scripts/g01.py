@@ -361,7 +361,10 @@ def cmd_stylecard(args: argparse.Namespace) -> int:
 def cmd_check_package(args: argparse.Namespace) -> int:
     root = Path(args.dir).resolve()
     allowed_ext = set(TEXT_EXTENSIONS)
-    forbidden_names = {"thumbs.db", "desktop.ini"}
+    # These files belong in the Git repository but are NOT part of the
+    # platform payload: some strict challenge validators reject extensionless
+    # files other than LICENSE. Keep the repo hygienic and submit a clean copy.
+    repo_metadata = {".gitignore", ".gitattributes"}
     files: list[Path] = []
     problems: list[str] = []
     warnings: list[str] = []
@@ -376,12 +379,15 @@ def cmd_check_package(args: argparse.Namespace) -> int:
         for name in sorted(filenames):
             p = Path(dirpath) / name
             rel = p.relative_to(root).as_posix()
+            if name.lower() in repo_metadata:
+                warnings.append(f"Git metadata {rel} is kept in the repository but is deliberately excluded from the platform payload; submit a clean copy without it")
+                continue
             if p.is_symlink():
                 problems.append(f"symlink not allowed: {rel}")
                 continue
             files.append(p)
             ext = p.suffix.lower()
-            base_ok = name in {"LICENSE", "LICENCE", ".gitignore", ".gitattributes", ".editorconfig"} or (name.startswith(".") and ext == "")
+            base_ok = name in {"LICENSE", "LICENCE", ".editorconfig"}
             if ext not in allowed_ext and not base_ok:
                 problems.append(f"forbidden/non-text file type: {rel}")
             size = p.stat().st_size
@@ -428,7 +434,7 @@ def cmd_check_package(args: argparse.Namespace) -> int:
     if args.json:
         print_json(result)
     else:
-        print(f"PACKAGE CHECK: {'PASS' if result['ok'] else 'FAIL'} — {len(files)} text files, {total} bytes ({total / 1024:.1f} KB), limit 50 files / 500 KB each / 2 MB total")
+        print(f"PAYLOAD CHECK: {'PASS' if result['ok'] else 'FAIL'} — {len(files)} text files, {total} bytes ({total / 1024:.1f} KB), limit 50 files / 500 KB each / 2 MB total")
         for w in warnings:
             print("  WARN " + w)
         for p in problems:
